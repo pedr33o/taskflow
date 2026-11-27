@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>backend_csharp</RootNamespace>
+    <!-- Guarda senhas (ex.: do e-mail) FORA do projeto, com "dotnet user-secrets". Nunca vão para o Git. -->
+    <UserSecretsId>taskflow-backend-7c1e2a</UserSecretsId>
+  </PropertyGroup>
+
+  <!--
+    Pacotes:
+    - OpenApi: documentação da API
+    - EF Core + SQLite: banco de dados
+    - Identity: contas de usuário, senhas e login
+    - EF Core Design: usado pelo comando "dotnet ef" para criar as migrations
+    - MailKit: envio de e-mails (códigos de confirmação e de troca de senha)
+    Pastas do código: Auth (login), Tasks (tarefas), Models, Data e Migrations
+  -->
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="4.18.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

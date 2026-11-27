@@ -1,0 +1,43 @@
+@url = http://localhost:5218/api
+
+### Cria uma conta (o cookie de login fica salvo para as próximas requisições)
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{ "name": "Teste", "email": "teste@exemplo.com", "password": "senha1234" }
+
+### Entra numa conta existente
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{ "email": "teste@exemplo.com", "password": "senha1234" }
+
+### Quem está logado?
+GET {{url}}/auth/me
+
+### Lista as tarefas
+GET {{url}}/tasks
+
+### Cria uma tarefa
+POST {{url}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Estudar C#",
+  "description": "Minimal APIs com Entity Framework",
+  "status": "pending",
+  "dueDate": "2026-11-25",
+  "tag": "Estudos"
+}
+
+### Edita uma tarefa
+PUT {{url}}/tasks/1
+Content-Type: application/json
+
+{ "title": "Estudar C#", "status": "completed", "tag": "Estudos" }
+
+### Exclui uma tarefa
+DELETE {{url}}/tasks/1
+
+### Sai da conta
+POST {{url}}/auth/logout

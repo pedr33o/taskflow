@@ -1,0 +1,27 @@
+# Backend (.NET)
+backend-csharp/bin/
+backend-csharp/obj/
+backend-csharp/*.db
+backend-csharp/*.db-shm
+backend-csharp/*.db-wal
+# Chaves de criptografia dos cookies (secretas!)
+backend-csharp/keys/
+# Site React compilado (gerado pelo "npm run build")
+backend-csharp/wwwroot/
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Configurações locais de ferramentas (cada pessoa tem as suas)
+.claude/
+.qodo/
+
+# Editores e sistema
+.vs/
+.vscode/*
+!.vscode/extensions.json
+*.user
+.DS_Store
+Thumbs.db
