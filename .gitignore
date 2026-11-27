@@ -1,6 +1,6 @@
 # Backend (.NET)
-backend-csharp/bin/
-backend-csharp/obj/
+**/bin/
+**/obj/
 backend-csharp/*.db
 backend-csharp/*.db-shm
 backend-csharp/*.db-wal

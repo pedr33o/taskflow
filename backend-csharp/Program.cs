@@ -91,13 +91,15 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options => options.Val
 // ===== Limite de tentativas =====
 // Cada IP pode fazer no máximo 10 tentativas por minuto nas rotas de senha/código.
 // Isso impede que alguém fique "chutando" senhas ou códigos.
+// (O número pode ser mudado em "RateLimit:PermitLimit" — os testes automáticos usam isso.)
+var authPermitLimit = builder.Configuration.GetValue("RateLimit:PermitLimit", 10);
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.AddPolicy(AuthEndpoints.RateLimitPolicy, context =>
         RateLimitPartition.GetFixedWindowLimiter(
             context.Connection.RemoteIpAddress?.ToString() ?? "desconhecido",
-            _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = authPermitLimit, Window = TimeSpan.FromMinutes(1) }));
     options.OnRejected = async (context, cancellationToken) =>
         await context.HttpContext.Response.WriteAsJsonAsync(
             new { errors = new { rateLimit = new[] { "Muitas tentativas. Espere um minuto e tente de novo." } } },
@@ -157,3 +159,6 @@ app.Map("/api/{**path}", () => Results.NotFound());
 app.MapFallbackToFile("index.html");
 
 app.Run();
+
+// Deixa a classe Program visível para o projeto de testes (backend-csharp.Tests)
+public partial class Program;

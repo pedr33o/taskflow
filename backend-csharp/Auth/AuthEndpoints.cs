@@ -42,13 +42,12 @@ public static class AuthEndpoints
         limited.MapPost("/confirm-email", async (ConfirmEmailInput input, UserManager<AppUser> users, SignInManager<AppUser> signIn) =>
         {
             var user = await users.FindByEmailAsync(input.Email?.Trim() ?? "");
-            if (user is null) return InvalidCode();
+            // Conta já confirmada também é recusada: esta rota NUNCA pode fazer login sem conferir o código
+            // (senão bastaria saber o e-mail de alguém para entrar na conta dessa pessoa).
+            if (user is null || user.EmailConfirmed) return InvalidCode();
 
-            if (!user.EmailConfirmed)
-            {
-                var result = await users.ConfirmEmailAsync(user, input.Code?.Trim() ?? "");
-                if (!result.Succeeded) return InvalidCode();
-            }
+            var result = await users.ConfirmEmailAsync(user, input.Code?.Trim() ?? "");
+            if (!result.Succeeded) return InvalidCode();
 
             await signIn.SignInAsync(user, isPersistent: true);
             return Results.Ok(UserDto.From(user));

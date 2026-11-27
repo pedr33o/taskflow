@@ -71,6 +71,19 @@ O `npm run build` coloca o site dentro de `backend-csharp/wwwroot`, e o backend 
 
 Na primeira execução o arquivo `taskflow.db` é criado vazio. É só criar uma conta.
 
+## Testes automáticos
+
+O projeto `backend-csharp.Tests` (xUnit) sobe a API inteira em memória, com um banco temporário e um "carteiro falso" que captura os e-mails, e testa:
+
+- cadastro, confirmação de e-mail por código e login (inclusive bloqueio após 5 senhas erradas);
+- que **uma pessoa nunca vê, edita ou exclui a tarefa de outra**;
+- validação das tarefas, recuperação e troca de senha, exportação e exclusão de conta;
+- limite de tentativas, cabeçalhos de segurança e cookie `HttpOnly`.
+
+```bash
+dotnet test
+```
+
 ## Banco de dados
 
 - Tudo fica no arquivo `backend-csharp/taskflow.db` (não vai para o Git).
