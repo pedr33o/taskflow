@@ -1,0 +1,52 @@
+# Integração contínua: a cada push ou pull request, o GitHub compila o projeto
+# e roda os testes automaticamente. Se algo quebrar, aparece um X vermelho no commit.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend (.NET) - build e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restaurar pacotes
+        run: dotnet restore taskflow.sln
+
+      - name: Compilar
+        run: dotnet build taskflow.sln --no-restore --configuration Release
+
+      - name: Rodar testes
+        run: dotnet test taskflow.sln --no-build --configuration Release --verbosity normal
+
+  frontend:
+    name: Frontend (React) - lint e build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Checar tipos e compilar
+        run: npm run build

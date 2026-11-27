@@ -1,30 +1,50 @@
 # TaskFlow
 
-Gerenciador de tarefas pessoal com contas de usuário. **React + TypeScript** no frontend e **ASP.NET Core (.NET 10) + SQLite** no backend, tudo servido em **um único endereço**.
+<!-- CI_BADGE -->
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-EF%20Core-003B57?logo=sqlite&logoColor=white)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+
+Gerenciador de tarefas pessoal **full stack**, com contas de usuário, confirmação de e-mail e foco em **segurança e privacidade (LGPD)**. Frontend em **React + TypeScript** e API em **ASP.NET Core (.NET 10)** com **Entity Framework + SQLite**, servidos em um único endereço.
+
+## Destaques técnicos
+
+- **Autenticação completa com ASP.NET Core Identity**: cadastro, confirmação de e-mail por código de 6 dígitos, login com cookie `HttpOnly`, recuperação e troca de senha, bloqueio após tentativas erradas.
+- **Isolamento de dados por usuário**: cada rota de tarefas filtra pelo dono; acessar a tarefa de outra pessoa responde `404`.
+- **Segurança**: limite de tentativas por IP (*rate limiting*), cabeçalhos `Content-Security-Policy`, `X-Frame-Options` e HSTS, respostas que não revelam quais e-mails têm conta.
+- **LGPD**: aceite da política de privacidade, exportação dos dados em JSON e exclusão da conta.
+- **28 testes de integração** (xUnit + `WebApplicationFactory`) cobrindo login, isolamento entre usuários, validações e segurança — rodando no **GitHub Actions** a cada push.
+- **Migrations** do EF Core para evoluir o banco sem perder dados.
+- **Minimal APIs** organizadas por assunto (`Auth/`, `Tasks/`) e frontend sem bibliotecas extras de estado.
 
 ## Funcionalidades
 
-- Cadastro, login e logout (cada pessoa vê só as próprias tarefas)
+- Cadastro com confirmação de e-mail, login, logout e "esqueci minha senha"
 - Criar, editar, concluir e excluir tarefas (salvas em banco de dados)
 - Dashboard com resumo, progresso e tarefas recentes
 - Busca, filtro por status e ordenação por data de criação ou prazo
 - Página de tarefas concluídas
 - Prazos atrasados destacados em vermelho
-- Configurações: mudar o nome, sair e excluir a conta
+- Configurações: nome, troca de senha, baixar meus dados e excluir conta
 - Layout responsivo (funciona no celular)
 
 ## Estrutura
 
 ```
 taskflow/
+├── .github/workflows/ci.yml     Build e testes automáticos a cada push
 ├── backend-csharp/              API + servidor do site (ASP.NET Core)
-│   ├── Program.cs               Configuração: banco, login, rotas e site
+│   ├── Program.cs               Configuração: banco, login, segurança, rotas e site
 │   ├── Auth/                    Rotas de conta (/api/auth) e mensagens em português
 │   ├── Tasks/TaskEndpoints.cs   Rotas de tarefas (/api/tasks)
+│   ├── Email/                   Envio de e-mail (SMTP) e modelos das mensagens
 │   ├── Models/                  TaskItem e AppUser
 │   ├── Data/AppDbContext.cs     Acesso ao banco (Entity Framework + SQLite)
 │   ├── Migrations/              Histórico da estrutura do banco
 │   └── wwwroot/                 Site React compilado (gerado pelo npm run build)
+├── backend-csharp.Tests/        Testes de integração (xUnit)
 └── frontend/                    Interface (React + Vite)
     └── src/
         ├── api.ts               Funções que chamam a API
